@@ -1,4 +1,4 @@
-import * as BunnySDK from "https://esm.sh/@bunny.net/edgescript-sdk@0.12.0";
+import * as BunnySDK from "@bunny.net/edgescript-sdk";
 import { BunnyDnsClient } from "./bunny-dns.ts";
 import { loadConfigFromEnv } from "./ddns.ts";
 import { handleRequest } from "./server.ts";

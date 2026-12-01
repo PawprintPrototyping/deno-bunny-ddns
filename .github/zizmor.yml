@@ -1,0 +1,5 @@
+rules:
+  # actionlint does not support the `$/` self-repository syntax yet
+  # (https://github.com/rhysd/actionlint/issues/711). Re-enable once it does.
+  self-repository:
+    disable: true

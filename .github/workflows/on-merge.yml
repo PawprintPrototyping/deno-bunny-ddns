@@ -24,10 +24,13 @@ jobs:
 
     name: 'Upload script'
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Check out repository code
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: 'Setup Javascript'
         uses: ./.github/actions/setup-project
@@ -36,7 +39,7 @@ jobs:
         run: deno task build
 
       - name: Publish the script to Bunny
-        uses: 'BunnyWay/actions/deploy-script@main'
+        uses: BunnyWay/actions/deploy-script@931a74b9c45ea9f9f01435fbbf1649830e67d3b3  # main
         with:
-          script_id: 86694
+          script_id: ${{ secrets.SCRIPT_ID }}
           file: "dist/index.ts"

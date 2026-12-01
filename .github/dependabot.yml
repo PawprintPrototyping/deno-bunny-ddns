@@ -6,7 +6,6 @@ updates:
   # understands SHA-pinned actions and will update both the SHA and the
   # trailing "# vX.Y.Z" version comment.
   - package-ecosystem: "github-actions"
-    open-pull-requests-limit: 10
     directory: "/"
     schedule:
       interval: "weekly"

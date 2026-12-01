@@ -1,0 +1,11 @@
+# Development tools for this project. Run `mise install` to set them up.
+# Runtime versions match .github/actions/setup-project/action.yml.
+[tools]
+deno = "2"
+node = "22"
+pnpm = "10"
+
+# GitHub Actions linters (run by .github/workflows/zizmor.yml in CI).
+actionlint = "1.7.12"
+ghalint = "1.6.0"
+zizmor = "1.30.1"

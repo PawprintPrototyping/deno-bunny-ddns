@@ -2,7 +2,8 @@
 
 A small Bunny Edge Scripting service that lets a MikroTik router keep its own
 DNS record up to date on [Bunny DNS](https://bunny.net/dns/), IPv4 and IPv6
-both.
+both.  The DDNS API can be used by many other DDNS clients, including Unifi
+and Linux hosts.
 
 ## How it works
 
@@ -59,11 +60,27 @@ secrets.
 
 ### 3. Point your router at it
 
+#### Mikrotik
+
 Copy [`mikrotik/ddns-update.rsc`](./mikrotik/ddns-update.rsc) into a new
 RouterOS script (System > Scripts), fill in the four variables at the top
 (your script's URL, the hostname to update, the credentials from step 2, and
 your WAN interface name), then add a scheduler entry to run it every few
 minutes -- the exact command is at the bottom of that file.
+
+#### Unifi or Linux host
+
+While Unifi routers have support for Dynamic DNS built-in, note that can only update
+IPv4 records.  To use the built-in DDNS, navigate to **Settings > Internet**, select your
+ISP connection, and in the side bar click **Create New** under Dynamic DNS.  Select the
+**Dyndns** service, enter an FQDN Hostname, and set the update URL with the format:
+
+```
+<your-script-name>.bunny.run/update?hostname=%h&myip=%i
+```
+
+For IPv6 support, a script is included suitable for running on the Unifi Console OS, or
+from another Linux host from a cron job.
 
 ## The `/update` endpoint
 

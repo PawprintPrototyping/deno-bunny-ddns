@@ -3,3 +3,8 @@ rules:
   # (https://github.com/rhysd/actionlint/issues/711). Re-enable once it does.
   self-repository:
     disable: true
+
+  # Allow shorter than 5-day cooldown.
+  dependabot-cooldown:
+    ignore:
+      - dependabot.yml
